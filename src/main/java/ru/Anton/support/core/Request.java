@@ -6,6 +6,9 @@ public class Request {
     private String text;
     private String status;
 
+    public Request(String studentId, String topic, String text, String aNew) {
+    }
+
     // Геттеры и сеттеры
     public String getStudentId() { return studentId; }
     public void setStudentId(String studentId) { this.studentId = studentId; }

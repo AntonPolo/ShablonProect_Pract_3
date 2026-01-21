@@ -1,32 +1,58 @@
 @startuml
-interface RequestSource {
-    +boolean exists(String studentId, String topic)
-    +int save(Request request)
+package "core.notification" {
+  interface NotificationService {
+    +send(String, String)
+  }
+  class DefaultNotificationService {
+    -client: MessengerClient
+    +send(String, String)
+  }
 }
 
-class RequestService {
-    -source: RequestSource
-    -notifier: NotificationService
-    -logger: AuditLogger
-    +String process(...)
+package "core.notification.integration" {
+  interface MessengerClient
+  interface Authentication
+  interface MessageSerializer
+  interface ErrorHandler
+
+  abstract class NotificationIntegrationFactory {
+    +createAuthentication()
+    +createMessageSerializer()
+    +createErrorHandler()
+    +createMessengerClient()
+  }
+
+  package "providerA" {
+    class ProviderAFactory
+    class ProviderAClient
+    class ProviderAAuthentication
+    class ProviderAMessageSerializer
+    class ProviderAErrorHandler
+  }
+
+  package "providerB" {
+    class ProviderBFactory
+    class ProviderBClient
+    class ProviderBAuthentication
+    class ProviderBMessageSerializer
+    class ProviderBErrorHandler
+  }
 }
 
-class RequestSourceFactory {
-    +static RequestSource create()
-}
+NotificationService <|-- DefaultNotificationService
+DefaultNotificationService ..> MessengerClient
 
-class DatabaseRequestSource
-class FileRequestSource
-class WebRequestSource
+NotificationIntegrationFactory <|-- ProviderAFactory
+NotificationIntegrationFactory <|-- ProviderBFactory
 
-RequestService --> RequestSource
-RequestSourceFactory --> RequestSource
-DatabaseRequestSource ..|> RequestSource
-FileRequestSource ..|> RequestSource
-WebRequestSource ..|> RequestSource
+ProviderAFactory --> ProviderAClient : creates
+ProviderAFactory --> ProviderAAuthentication
+ProviderAFactory --> ProviderAMessageSerializer
+ProviderAFactory --> ProviderAErrorHandler
 
-note right of RequestSourceFactory
-  Читает config.properties
-  и создаёт нужную реализацию
-end note
+ProviderAClient ..> Authentication
+ProviderAClient ..> MessageSerializer
+ProviderAClient ..> ErrorHandler
+
+' Аналогично для B (можно опустить или добавить)
 @enduml

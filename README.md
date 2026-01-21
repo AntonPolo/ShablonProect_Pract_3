@@ -11,3 +11,5 @@
 ### Файл конфигурации
 - Расположение: `src/main/resources/config.properties`
 - Формат: `ключ=значение`
+- `dataSourceType` — источник данных (`db`, `file`, `web`)
+- `notificationProvider` — провайдер уведомлений (`providera`, `providerb`)
