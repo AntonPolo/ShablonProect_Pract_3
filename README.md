@@ -2,7 +2,7 @@
 - design/ — UML-диаграмма
 - src/ — каркас 
 - tests/ — тесты 
-- https://github.com/AntonPolo/ShablonProect_Pract_2.git
+- https://github.com/AntonPolo/ShablonProect_Pract_3.git
 
 ## Конфигурация
 
